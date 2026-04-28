@@ -1,0 +1,106 @@
+# AI-Driven Sentiment Analysis System
+
+positive_words = [
+    "good", "great", "excellent", "happy", "love",
+    "amazing", "nice", "best", "awesome", "wonderful"
+]
+
+negative_words = [
+    "bad", "worst", "sad", "hate", "poor",
+    "terrible", "awful", "boring", "angry", "disappointing"
+]
+
+
+def analyze_text(text):
+    words = text.lower().split()
+    positive_count = 0
+    negative_count = 0
+
+    for word in words:
+        if word in positive_words:
+            positive_count += 1
+        elif word in negative_words:
+            negative_count += 1
+
+    if positive_count > negative_count:
+        sentiment = "Positive"
+    elif negative_count > positive_count:
+        sentiment = "Negative"
+    else:
+        sentiment = "Neutral"
+
+    return sentiment, positive_count, negative_count
+
+
+def show_single_result(text, sentiment, pos_count, neg_count):
+    print("\nAnalysis Result")
+    print("-------------------------")
+    print("Input Text      :", text)
+    print("Sentiment       :", sentiment)
+    print("Positive Count  :", pos_count)
+    print("Negative Count  :", neg_count)
+
+
+def show_final_report(data):
+    total_positive = 0
+    total_negative = 0
+    total_neutral = 0
+
+    print("\n========== FINAL REPORT ==========")
+
+    for i in range(len(data)):
+        print("\nRecord", i + 1)
+        print("Text           :", data[i]["text"])
+        print("Sentiment      :", data[i]["sentiment"])
+        print("Positive Count :", data[i]["positive"])
+        print("Negative Count :", data[i]["negative"])
+
+        if data[i]["sentiment"] == "Positive":
+            total_positive += 1
+        elif data[i]["sentiment"] == "Negative":
+            total_negative += 1
+        else:
+            total_neutral += 1
+
+    print("\n========== SUMMARY ==========")
+    print("Total Records :", len(data))
+    print("Positive      :", total_positive)
+    print("Negative      :", total_negative)
+    print("Neutral       :", total_neutral)
+
+
+def main():
+    records = []
+
+    print("===================================")
+    print(" AI-Driven Sentiment Analysis System")
+    print("===================================")
+
+    while True:
+        text = input("\nEnter text: ")
+
+        if text.strip() == "":
+            print("Please enter valid text.")
+            continue
+
+        sentiment, pos_count, neg_count = analyze_text(text)
+
+        show_single_result(text, sentiment, pos_count, neg_count)
+
+        records.append({
+            "text": text,
+            "sentiment": sentiment,
+            "positive": pos_count,
+            "negative": neg_count
+        })
+
+        choice = input("\nDo you want to enter another text? (yes/no): ").lower()
+
+        if choice != "yes":
+            break
+
+    show_final_report(records)
+
+
+if __name__ == "__main__":
+    main()
